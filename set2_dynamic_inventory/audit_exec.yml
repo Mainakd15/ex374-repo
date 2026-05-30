@@ -1,0 +1,8 @@
+---
+- name : Dynamic Alias Inventory
+  hosts: compliance_nodes
+  tasks:
+    - name: Copy the content
+      ansible.builtin.copy:
+        content: "System Hardening Enforcement Complete"
+        dest: "/etc/security/audit_status.enc"

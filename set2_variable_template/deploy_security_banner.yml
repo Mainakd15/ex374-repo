@@ -1,0 +1,12 @@
+---
+- name: Master Playbook
+  hosts: all
+  tasks:
+    - name: Ensure path in present
+      ansible.builtin.file:
+        path: "{{ TARGET_DIR }}"
+        state: directory
+        resurse: yes
+      ansible.builtin.copy:
+        content: "Property of {{ ISSUE_ORGANIZATION }}. Authorized Access Only."
+        dest: "{{ TARGET_DIR }}/{{ BANNER_FILE }}"

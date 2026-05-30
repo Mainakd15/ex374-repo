@@ -1,0 +1,15 @@
+---
+- name: Set2 Crypto Playbook
+  hosts: all
+  tasks:
+    - name: Enforce encryption parameters
+      ansible.builtin.copy:
+        content: 'Ciphers aes256-ctr'
+        dest: /etc/ssh/sshd_config.d/01-compliance.conf
+      notify: Restart web service
+
+  handlers:
+    - name: Restart web service
+      ansible.builtin.service:
+        name: httpd
+        state: restarted

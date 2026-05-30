@@ -1,0 +1,7 @@
+---
+- name: Create user Playbook and configure 
+  hosts: pci_scope_nodes
+  collections:
+    - security.audit
+  roles:
+    - security.audit.firewall_lock

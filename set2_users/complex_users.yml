@@ -1,0 +1,14 @@
+---
+- name: Creating Complex Users
+  hosts: all
+  become: true
+  vars_files: ./user_list.yaml
+  tasks:
+    - name: Create User
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        uid: "{{ item.uid }}"
+        password: "{{ lookup('password', 'password-' + item.name + ' lenth=6' | password_hash('sha512') }}"
+        comments: "{{ item.first | capitalized+' '+item.middle | capitalized+' '+item.last | capitalized }}"
+      loop:
+        - "{{ users }}"

@@ -1,0 +1,7 @@
+python3-pip
+python3-devel
+python3-cryptography
+systemd-devel
+libxml2-devel
+sip6
+gcc

@@ -1,0 +1,27 @@
+---
+- name: Compliance Enforcement
+  hosts: all
+  tasks:
+    - name: Ensure the directory is present
+      ansible.builtin.file:
+        path: /var/www/html
+        state: directory
+        recurse: yes
+      tags:
+        - never
+        - pci_dss
+        - hipaa
+    - name: Process PCI gate
+      ansible.builtin.copy:
+        content: 'Hello from PCI'
+        dest: /var/www/html/index.html
+      tags:
+        - never
+        - pci_dss
+    - name: Process HIPAA gate
+      ansible.builtin.copy:
+        content: 'Hello from HIPAA'
+        dest: /var/www/html/index.html
+      tags:
+        - never
+        - hipaa

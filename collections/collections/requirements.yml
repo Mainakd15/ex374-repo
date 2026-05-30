@@ -1,0 +1,11 @@
+collections:
+- name: ansible-security-5.0.0.tar.gz
+  version: 5.0.0
+- name: trendmicro-deepsec-4.0.0.tar.gz
+  version: 4.0.0
+- name: ansible-utils-6.0.2.tar.gz
+  version: 6.0.2
+- name: splunk-es-6.0.0.tar.gz
+  version: 6.0.0
+- name: ansible-netcommon-8.5.2.tar.gz
+  version: 8.5.2
